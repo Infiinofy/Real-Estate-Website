@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
+import { ArrowRight, Phone } from "lucide-react";
 
 const Navigation = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -19,6 +20,7 @@ const Navigation = () => {
     { name: "Home", path: "/" },
     { name: "Properties", path: "/properties" },
     { name: "About", path: "/about" },
+    { name: "Gallery", path: "/gallery" },
     { name: "Contact", path: "/contact" },
   ];
 
@@ -26,7 +28,7 @@ const Navigation = () => {
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         isScrolled
-          ? "bg-background/95 backdrop-blur-md shadow-luxury"
+          ? "bg-black/50 backdrop-blur-md shadow-luxury"
           : "bg-transparent"
       }`}
     >
@@ -34,7 +36,7 @@ const Navigation = () => {
         <div className="flex items-center justify-between">
           <Link to="/" className="flex items-center space-x-2 group">
             <div className="text-2xl font-serif font-bold tracking-tight">
-              <span className="text-primary">Banashankari</span>
+              <span className="text-primary text-white">Banashankari</span>
               <span className="text-luxury-gold ml-2">Real Estate</span>
             </div>
           </Link>
@@ -45,18 +47,21 @@ const Navigation = () => {
               <Link
                 key={link.path}
                 to={link.path}
-                className="text-sm font-medium text-foreground hover:text-luxury-gold transition-colors relative group"
+                className="text-sm font-medium text-foreground hover:text-luxury-gold transition-colors relative group text-white"
               >
                 {link.name}
-                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-luxury-gold transition-all duration-300 group-hover:w-full" />
+                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-luxury-gold transition-all duration-300 group-hover:w-full " />
               </Link>
             ))}
-            <Button
-              variant="default"
-              className="bg-gradient-gold text-primary hover:shadow-gold transition-all duration-300"
-            >
-              Schedule Visit
-            </Button>
+            <Link to="/schedule">
+              <Button
+                variant="default"
+               className="bg-luxury-gold text-primary hover:bg-luxury-gold/90 hover:shadow-gold transition-all duration-300 text-sm px-2 py-2 group"
+              >
+                Schedule Visit
+                <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
+              </Button>
+            </Link>
           </div>
 
           {/* Mobile Menu Button */}
@@ -82,12 +87,14 @@ const Navigation = () => {
                   {link.name}
                 </Link>
               ))}
-              <Button
-                variant="default"
-                className="w-full bg-gradient-gold text-primary hover:shadow-gold"
-              >
-                Schedule Visit
-              </Button>
+              <Link to="/schedule" onClick={() => setIsMobileMenuOpen(false)}>
+                <Button
+                  variant="default"
+                  className="w-full bg-gradient-gold text-primary hover:shadow-gold"
+                >
+                  Schedule Visit
+                </Button>
+              </Link>
             </div>
           </div>
         )}

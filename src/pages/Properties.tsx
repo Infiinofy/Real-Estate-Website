@@ -1,12 +1,15 @@
+import { useState, useEffect } from "react";
+import { useSearchParams, Link } from "react-router-dom";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { MapPin, Bed, Bath, Square, ArrowRight, SlidersHorizontal } from "lucide-react";
+import { MapPin, Bed, Bath, Square, ArrowRight, SlidersHorizontal, X } from "lucide-react";
 import property1 from "@/assets/property-1.jpg";
 import property2 from "@/assets/property-2.jpg";
 import property3 from "@/assets/property-3.jpg";
+import heroImage from "@/assets/hero-luxury-property.jpg";
 
 const properties = [
   {
@@ -14,6 +17,7 @@ const properties = [
     image: property1,
     title: "Luxury Villa Estate",
     location: "Banashankari, Bangalore",
+    city: "Banashankari",
     price: "₹8.5 Cr",
     beds: 4,
     baths: 5,
@@ -26,6 +30,7 @@ const properties = [
     image: property2,
     title: "Premium Penthouse",
     location: "JP Nagar, Bangalore",
+    city: "JP Nagar",
     price: "₹6.2 Cr",
     beds: 3,
     baths: 4,
@@ -38,6 +43,7 @@ const properties = [
     image: property3,
     title: "Modern Apartment Complex",
     location: "Jayanagar, Bangalore",
+    city: "Jayanagar",
     price: "₹2.8 Cr",
     beds: 3,
     baths: 3,
@@ -49,7 +55,8 @@ const properties = [
     id: 4,
     image: property1,
     title: "Executive Residence",
-    location: "Koramangala, Bangalore",
+    location: "Banashankari, Bangalore",
+    city: "Banashankari",
     price: "₹5.5 Cr",
     beds: 4,
     baths: 4,
@@ -61,7 +68,8 @@ const properties = [
     id: 5,
     image: property2,
     title: "Sky Garden Apartment",
-    location: "Indiranagar, Bangalore",
+    location: "JP Nagar, Bangalore",
+    city: "JP Nagar",
     price: "₹3.2 Cr",
     beds: 3,
     baths: 3,
@@ -73,7 +81,8 @@ const properties = [
     id: 6,
     image: property3,
     title: "Heritage Villa",
-    location: "Whitefield, Bangalore",
+    location: "Jayanagar, Bangalore",
+    city: "Jayanagar",
     price: "₹7.8 Cr",
     beds: 5,
     baths: 6,
@@ -84,30 +93,67 @@ const properties = [
 ];
 
 const Properties = () => {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const cityFilter = searchParams.get("city");
+  
+  const filteredProperties = cityFilter
+    ? properties.filter((property) => property.city === cityFilter)
+    : properties;
+
+  const clearCityFilter = () => {
+    searchParams.delete("city");
+    setSearchParams(searchParams);
+  };
+
   return (
     <main className="min-h-screen bg-background">
       <Navigation />
       
       {/* Header */}
-      <section className="pt-32 pb-16 bg-gradient-to-b from-muted/30 to-background">
-        <div className="container mx-auto px-6">
+      <section className="relative pt-32 pb-16 min-h-[60vh] flex items-center overflow-hidden">
+        {/* Background Image with Overlay */}
+        <div className="absolute inset-0">
+          <img
+            src={heroImage}
+            alt="Luxury residential development showcasing premium architecture"
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-primary/90 via-primary/70 to-primary/50" />
+        </div>
+
+        {/* Animated decorative elements */}
+        <div className="absolute top-20 right-20 w-64 h-64 bg-luxury-gold/10 rounded-full blur-3xl animate-float" />
+        <div className="absolute bottom-20 left-20 w-96 h-96 bg-luxury-emerald/10 rounded-full blur-3xl animate-float" style={{ animationDelay: "1s" }} />
+
+        <div className="container mx-auto px-6 relative z-10">
           <div className="max-w-3xl animate-fade-in">
-            <span className="text-luxury-gold text-sm font-medium tracking-wider uppercase">
+            <span className="text-luxury-gold text-sm font-medium tracking-wider uppercase bg-luxury-gold/10 px-4 py-2 rounded-full inline-block">
               Our Portfolio
             </span>
-            <h1 className="text-5xl md:text-6xl font-serif font-bold text-primary mt-4 mb-6">
-              Premium Properties
+            <h1 className="text-5xl md:text-6xl font-serif font-bold text-primary-foreground mt-4 mb-6">
+              {cityFilter ? `Properties in ${cityFilter}` : "Premium Properties"}
             </h1>
-            <p className="text-muted-foreground text-lg">
-              Discover exceptional properties that match your lifestyle and aspirations. 
-              Each property is carefully curated to meet the highest standards of luxury and comfort.
+            <p className="text-primary-foreground/90 text-lg">
+              {cityFilter 
+                ? `Explore our curated selection of luxury properties in ${cityFilter}.`
+                : "Discover exceptional properties that match your lifestyle and aspirations. Each property is carefully curated to meet the highest standards of luxury and comfort."}
             </p>
+            {cityFilter && (
+              <Button
+                variant="outline"
+                onClick={clearCityFilter}
+                className="mt-6 border-primary-foreground text-primary-foreground hover:bg-primary-foreground hover:text-primary hover:border-primary-foreground"
+              >
+                <X size={16} className="mr-2" />
+                Clear Filter
+              </Button>
+            )}
           </div>
         </div>
       </section>
 
       {/* Filters */}
-      <section className="py-8 border-b border-border sticky top-20 bg-background/95 backdrop-blur-md z-40">
+      {/* <section className="py-8 border-b border-border sticky top-20 bg-background/95 backdrop-blur-md z-40">
         <div className="container mx-auto px-6">
           <div className="flex flex-wrap items-center gap-4">
             <Button variant="outline" className="hover:border-luxury-gold">
@@ -128,17 +174,30 @@ const Properties = () => {
               ))}
             </div>
             <div className="ml-auto text-sm text-muted-foreground">
-              Showing {properties.length} properties
+              Showing {filteredProperties.length} {cityFilter ? `in ${cityFilter}` : "properties"}
             </div>
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* Properties Grid */}
       <section className="py-16">
         <div className="container mx-auto px-6">
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {properties.map((property, index) => (
+          {filteredProperties.length === 0 ? (
+            <div className="text-center py-16">
+              <p className="text-muted-foreground text-lg mb-4">
+                No properties found {cityFilter && `in ${cityFilter}`}.
+              </p>
+              <Button
+                onClick={clearCityFilter}
+                className="bg-luxury-gold text-primary hover:shadow-gold"
+              >
+                View All Properties
+              </Button>
+            </div>
+          ) : (
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {filteredProperties.map((property, index) => (
               <Card
                 key={property.id}
                 className="group overflow-hidden hover:shadow-elevated transition-all duration-500 animate-fade-in-up"
@@ -188,17 +247,20 @@ const Properties = () => {
                     </div>
                   </div>
 
-                  <Button
-                    variant="outline"
-                    className="w-full group/btn hover:bg-luxury-gold hover:text-primary hover:border-luxury-gold transition-all duration-300"
-                  >
-                    View Details
-                    <ArrowRight className="ml-2 group-hover/btn:translate-x-1 transition-transform" size={16} />
-                  </Button>
+                  <Link to={`/property/${property.id}`}>
+                    <Button
+                      variant="outline"
+                      className="w-full group/btn hover:bg-luxury-gold hover:text-primary hover:border-luxury-gold transition-all duration-300"
+                    >
+                      View Details
+                      <ArrowRight className="ml-2 group-hover/btn:translate-x-1 transition-transform" size={16} />
+                    </Button>
+                  </Link>
                 </div>
               </Card>
-            ))}
-          </div>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 

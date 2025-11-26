@@ -11,12 +11,12 @@ const CTASection = () => {
 
       <div className="container mx-auto px-6 relative z-10">
         <div className="max-w-4xl mx-auto text-center animate-fade-in">
-          <h2 className="text-4xl md:text-5xl font-serif font-bold text-primary-foreground mb-6">
+          <h2 className="text-4xl md:text-5xl font-serif font-bold  mb-6 text-black/80">
             Ready to Find Your
             <span className="block text-gradient-gold mt-2">Perfect Property?</span>
           </h2>
           
-          <p className="text-xl text-primary-foreground/90 mb-10 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-xl text-balck/90 mb-10 max-w-2xl mx-auto leading-relaxed text-black">
             Our expert team is here to guide you through every step of your 
             real estate journey. Schedule a consultation today.
           </p>
@@ -32,16 +32,15 @@ const CTASection = () => {
             
             <Button
               size="lg"
-              variant="outline"
-              className="border-2 border-primary-foreground text-primary-foreground hover:bg-primary-foreground hover:text-primary transition-all duration-300 text-lg px-8 py-6 group"
+              className="border-5 border-primary-foreground text-primary-foreground hover:bg-primary-foreground hover:text-primary transition-all duration-300 text-lg px-8 py-6 group text-white"
             >
-              <Phone className="mr-2 group-hover:scale-110 transition-transform" size={20} />
+              <Phone className="mr-2 group-hover:scale-110 transition-all duration-300 text-white group-hover:text-black" size={20} />
               Call Us Now
             </Button>
           </div>
 
-          <div className="mt-12 pt-12 border-t border-primary-foreground/20">
-            <p className="text-primary-foreground/70 text-sm">
+          <div className="mt-12 pt-12 border-t border-black/20">
+            <p className="text-black/70 text-sm ">
               Available Monday - Saturday, 9:00 AM - 7:00 PM
             </p>
           </div>

@@ -24,7 +24,7 @@ const Hero = () => {
         <div className="max-w-4xl animate-fade-in-up">
           <div className="inline-block mb-6">
             <span className="text-luxury-gold text-sm font-medium tracking-wider uppercase bg-luxury-gold/10 px-4 py-2 rounded-full">
-              Premium Real Estate Excellence
+              Premium ENCLAVES
             </span>
           </div>
           
@@ -42,7 +42,7 @@ const Hero = () => {
           <div className="flex flex-col sm:flex-row gap-4">
             <Button
               size="lg"
-              className="bg-gradient-gold text-primary hover:shadow-gold transition-all duration-300 text-lg px-8 py-6 group"
+              className="bg-luxury-gold text-primary hover:bg-luxury-gold/90 hover:shadow-gold transition-all duration-300 text-lg px-8 py-6 group"
             >
               Explore Properties
               <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
@@ -51,9 +51,9 @@ const Hero = () => {
             <Button
               size="lg"
               variant="outline"
-              className="border-2 border-primary-foreground text-primary-foreground hover:bg-primary-foreground hover:text-primary transition-all duration-300 text-lg px-8 py-6 group"
+              className="border-2 border-primary-foreground text-primary-foreground hover:bg-primary-foreground hover:text-primary transition-all duration-300 text-lg px-8 py-6 group text-black"
             >
-              <Play className="mr-2 group-hover:scale-110 transition-transform" size={20} />
+              <Play className="mr-2  text-black group-hover:scale-110 transition-transform" size={20} />
               Watch Video
             </Button>
           </div>

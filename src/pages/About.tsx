@@ -2,6 +2,7 @@ import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { Award, Users, Building, Target } from "lucide-react";
 import { Card } from "@/components/ui/card";
+import heroImage from "@/assets/hero-luxury-property.jpg";
 
 const About = () => {
   const stats = [
@@ -39,16 +40,30 @@ const About = () => {
       <Navigation />
       
       {/* Hero Section */}
-      <section className="pt-32 pb-16 bg-gradient-to-b from-muted/30 to-background">
-        <div className="container mx-auto px-6">
+      <section className="relative pt-32 pb-16 min-h-[60vh] flex items-center overflow-hidden">
+        {/* Background Image with Overlay */}
+        <div className="absolute inset-0">
+          <img
+            src={heroImage}
+            alt="Luxury residential development showcasing premium architecture"
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-primary/90 via-primary/70 to-primary/50" />
+        </div>
+
+        {/* Animated decorative elements */}
+        <div className="absolute top-20 right-20 w-64 h-64 bg-luxury-gold/10 rounded-full blur-3xl animate-float" />
+        <div className="absolute bottom-20 left-20 w-96 h-96 bg-luxury-emerald/10 rounded-full blur-3xl animate-float" style={{ animationDelay: "1s" }} />
+
+        <div className="container mx-auto px-6 relative z-10">
           <div className="max-w-3xl animate-fade-in">
-            <span className="text-luxury-gold text-sm font-medium tracking-wider uppercase">
+            <span className="text-luxury-gold text-sm font-medium tracking-wider uppercase bg-luxury-gold/10 px-4 py-2 rounded-full inline-block">
               Our Story
             </span>
-            <h1 className="text-5xl md:text-6xl font-serif font-bold text-primary mt-4 mb-6">
+            <h1 className="text-5xl md:text-6xl font-serif font-bold text-primary-foreground mt-4 mb-6">
               Building Dreams Since 2009
             </h1>
-            <p className="text-muted-foreground text-lg leading-relaxed">
+            <p className="text-primary-foreground/90 text-lg leading-relaxed">
               Banashankari Real Estate has been at the forefront of luxury property development 
               in Bangalore for over a decade. We're not just building properties; we're creating 
               homes where memories are made and dreams come true.
@@ -70,7 +85,7 @@ const About = () => {
                 <div className="text-4xl md:text-5xl font-serif font-bold text-luxury-gold mb-2">
                   {stat.number}
                 </div>
-                <div className="text-sm text-primary-foreground/80 uppercase tracking-wider">
+                <div className="text-sm text-primary-foreground/80 uppercase tracking-wider text-black">
                   {stat.label}
                 </div>
               </div>
@@ -147,6 +162,82 @@ const About = () => {
                 </Card>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      {/* Owner Section */}
+      <section className="py-24 bg-muted/30">
+        <div className="container mx-auto px-6">
+          <div className="max-w-6xl mx-auto">
+            <div className="text-center mb-16 animate-fade-in">
+              <span className="text-luxury-gold text-sm font-medium tracking-wider uppercase">
+                Leadership
+              </span>
+              <h2 className="text-4xl md:text-5xl font-serif font-bold text-primary mt-4 mb-6">
+                Meet Our Founder
+              </h2>
+            </div>
+
+            <Card className="overflow-hidden hover:shadow-elevated transition-all duration-500">
+              <div className="grid md:grid-cols-2 gap-0">
+                {/* Owner Image */}
+                <div className="relative h-96 md:h-auto">
+                  <img
+                    src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=800&q=80"
+                    alt="Founder - Banashankari Real Estate"
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+                </div>
+
+                {/* Owner Description */}
+                <div className="p-8 md:p-12 flex flex-col justify-center">
+                  <h3 className="text-3xl md:text-4xl font-serif font-bold text-primary mb-2">
+                    Rajesh Kumar
+                  </h3>
+                  <p className="text-luxury-gold text-lg mb-6 font-medium">
+                    Founder & CEO
+                  </p>
+                  
+                  <div className="space-y-4 text-muted-foreground leading-relaxed">
+                    <p>
+                      With over 15 years of experience in the real estate industry, Rajesh Kumar 
+                      founded Banashankari Real Estate with a vision to redefine luxury living in 
+                      Bangalore. His commitment to quality, innovation, and customer satisfaction 
+                      has been the driving force behind the company's success.
+                    </p>
+                    <p>
+                      Under his leadership, the company has delivered over 500+ premium properties, 
+                      earning numerous industry awards and the trust of thousands of families. 
+                      Rajesh believes in creating not just buildings, but communities where people 
+                      can thrive and create lasting memories.
+                    </p>
+                    <p className="italic text-primary font-medium">
+                      "Our mission is simple - to build homes that exceed expectations and create 
+                      value that lasts for generations."
+                    </p>
+                  </div>
+
+                  <div className="mt-8 pt-6 border-t border-border">
+                    <div className="flex flex-wrap gap-6">
+                      <div>
+                        <div className="text-2xl font-bold text-luxury-gold">500+</div>
+                        <div className="text-sm text-muted-foreground">Properties Delivered</div>
+                      </div>
+                      <div>
+                        <div className="text-2xl font-bold text-luxury-gold">15+</div>
+                        <div className="text-sm text-muted-foreground">Years Experience</div>
+                      </div>
+                      <div>
+                        <div className="text-2xl font-bold text-luxury-gold">25+</div>
+                        <div className="text-sm text-muted-foreground">Awards Won</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </Card>
           </div>
         </div>
       </section>

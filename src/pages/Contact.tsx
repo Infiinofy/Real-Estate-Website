@@ -7,6 +7,7 @@ import { Card } from "@/components/ui/card";
 import { MapPin, Phone, Mail, Clock } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useState } from "react";
+import heroImage from "@/assets/hero-luxury-property.jpg";
 
 const Contact = () => {
   const { toast } = useToast();
@@ -54,16 +55,30 @@ const Contact = () => {
       <Navigation />
       
       {/* Header */}
-      <section className="pt-32 pb-16 bg-gradient-to-b from-muted/30 to-background">
-        <div className="container mx-auto px-6">
+      <section className="relative pt-32 pb-16 min-h-[60vh] flex items-center overflow-hidden">
+        {/* Background Image with Overlay */}
+        <div className="absolute inset-0">
+          <img
+            src={heroImage}
+            alt="Luxury residential development showcasing premium architecture"
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-primary/90 via-primary/70 to-primary/50" />
+        </div>
+
+        {/* Animated decorative elements */}
+        <div className="absolute top-20 right-20 w-64 h-64 bg-luxury-gold/10 rounded-full blur-3xl animate-float" />
+        <div className="absolute bottom-20 left-20 w-96 h-96 bg-luxury-emerald/10 rounded-full blur-3xl animate-float" style={{ animationDelay: "1s" }} />
+
+        <div className="container mx-auto px-6 relative z-10">
           <div className="max-w-3xl animate-fade-in">
-            <span className="text-luxury-gold text-sm font-medium tracking-wider uppercase">
+            <span className="text-luxury-gold text-sm font-medium tracking-wider uppercase bg-luxury-gold/10 px-4 py-2 rounded-full inline-block">
               Get in Touch
             </span>
-            <h1 className="text-5xl md:text-6xl font-serif font-bold text-primary mt-4 mb-6">
+            <h1 className="text-5xl md:text-6xl font-serif font-bold text-primary-foreground mt-4 mb-6">
               Contact Us
             </h1>
-            <p className="text-muted-foreground text-lg">
+            <p className="text-primary-foreground/90 text-lg">
               Have questions about our properties? Our expert team is here to help you 
               find your perfect home. Reach out to us today.
             </p>
